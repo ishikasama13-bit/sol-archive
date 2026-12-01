@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sol Archive Terminal AR</title>
+<script>
+(function(){
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var android=/Android/.test(ua);
+  var base=location.href.replace(/[#?].*$/,'').replace(/index\.html$/,'');
+  if(location.search.indexOf('stay')>-1)return;
+  if(ios){location.replace(base+'sol_archive_crt.usdz');}
+  else if(android){
+    var glb=encodeURIComponent(base+'sol_archive_crt.glb');
+    var fb=encodeURIComponent(base+'?stay=1');
+    location.replace('intent://arvr.google.com/scene-viewer/1.0?file='+glb+'&mode=ar_preferred&title=Sol%20Archive#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+fb+';end;');
+  }
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+/* VOICE: a transmission you can set on your desk
+   IDEA: an archive terminal delivered as an object
+   PICTURE: the 3D CRT monitor, large and turnable
+   COLOUR and TYPE: phosphor green on near-black; VT323
+   LAYOUT: title, the monitor, one big AR button, short steps */
+:root{color-scheme:dark;--g:#5dff8f;--gd:#2fb35e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 30%,#14201a,#050706 70%);color:var(--g);font:20px/1.25 VT323,monospace;overflow-x:clip;min-height:100vh}
+main{max-width:900px;margin:0 auto;padding:clamp(14px,4vw,40px);display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-weight:400;font-size:clamp(30px,6vw,46px);line-height:1.05;text-shadow:0 0 10px rgba(93,255,143,.6)}
+.sub{color:#a9ffc3;margin:0}
+model-viewer{width:100%;height:min(62vh,560px);background:radial-gradient(60% 55% at 50% 55%,#24312a,#0b0f0d);border:2px solid var(--gd);border-radius:18px;--poster-color:transparent}
+.ar{font:inherit;font-size:24px;background:var(--g);color:#021006;border:0;border-radius:28px;padding:12px 22px;min-height:48px;cursor:pointer;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);box-shadow:0 0 22px rgba(93,255,143,.5);white-space:nowrap}
+.ar:focus-visible{outline:2px dashed #e9fff0;outline-offset:3px}
+ol{margin:0;padding-left:1.3em;color:#cfffdc}
+.note{color:#6f9a7c;font-size:17px}
+#noar{display:none;color:#ffd27a}
+</style></head><body><main>
+<h1>A Short History of Earth's Design</h1>
+<p class="sub">Sol Archive terminal · from Ishika to Ezha · set it on your desk</p>
+<model-viewer id="mv" src="sol_archive_crt.glb" ios-src="sol_archive_crt.usdz"
+  alt="A beige CRT monitor showing a green terminal screen with twelve chapters of design history"
+  ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" camera-controls touch-action="pan-y"
+  auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" shadow-intensity="1" exposure="1.05"
+  camera-orbit="25deg 78deg 1.3m" min-camera-orbit="auto auto 0.6m" max-camera-orbit="auto auto 2.2m" environment-image="neutral">
+  <button slot="ar-button" class="ar">◉ VIEW ON YOUR DESK</button>
+</model-viewer>
+<p id="noar">AR isn't available in this browser. Open this page in Safari on iPhone or Chrome on Android.</p>
+<ol>
+ <li>Tap <b>View on your desk</b>.</li>
+ <li>Move your phone slowly over the desk until it finds the surface.</li>
+ <li>Drag to move the monitor, pinch to resize, walk around it.</li>
+</ol>
+<p class="note">On a computer you can drag to turn the monitor and scroll to zoom.</p>
+</main>
+<script>
+{
+const mv=document.getElementById('mv');
+mv.addEventListener('load',()=>{ if(!mv.canActivateAR){document.getElementById('noar').style.display='block'} });
+mv.addEventListener('ar-status',e=>{ if(e.detail.status==='failed'){document.getElementById('noar').style.display='block'} });
+}
+</script>
+</body></html>
